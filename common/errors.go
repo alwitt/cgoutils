@@ -18,6 +18,8 @@ func NewCError(message string, core error, getCallStack bool) CError {
 // SodiumError libsodium function call error
 type SodiumError struct{ goutils.BaseError }
 
+var _ error = *new(SodiumError)
+
 // NewSodiumError builds a SodiumError, optionally capturing the call stack.
 func NewSodiumError(message string, core error, getCallStack bool) SodiumError {
 	base := goutils.BaseError{Name: "SodiumError", Message: message, Core: core}
@@ -29,6 +31,8 @@ func NewSodiumError(message string, core error, getCallStack bool) SodiumError {
 
 // CryptoError Go standard crypto library call error
 type CryptoError struct{ goutils.BaseError }
+
+var _ error = *new(CryptoError)
 
 // NewCryptoError builds a CryptoError, optionally capturing the call stack.
 func NewCryptoError(message string, core error, getCallStack bool) CryptoError {
